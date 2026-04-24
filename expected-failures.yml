@@ -1,0 +1,28 @@
+# expected-failures.yml
+# Baseline failures for new implementation onboarding.
+# When starting a fresh implementation, these failures are expected.
+# Remove each entry as your implementation passes that test.
+# All entries must be removed before claiming full conformance.
+
+layer1:
+  # Wire format tests fail until OutputEnvelope Pydantic models are implemented
+  - test: "layer1_wire/test_output_envelope.py::test_missing_required_field"
+    reason: "OutputEnvelope not yet implemented"
+  - test: "layer1_wire/test_audit_event.py::test_missing_prior_hash"
+    reason: "AuditEvent not yet implemented"
+
+layer2_semantic:
+  # Function behavior tests fail until the five functions are implemented
+  - test: "layer2_semantic/test_fixtures.py"
+    reason: "Five functions not yet implemented"
+
+layer3:
+  # Invariant tests fail until the sigchain and functions are implemented
+  - test: "layer3_invariants/test_append_only.py"
+    reason: "Episodic ledger not yet implemented"
+  - test: "layer3_invariants/test_replay_determinism.py"
+    reason: "replay() not yet implemented"
+  - test: "layer3_invariants/test_commit_atomicity.py"
+    reason: "commit() not yet implemented"
+  - test: "layer3_invariants/test_policy_bypass.py"
+    reason: "Absolute barriers not yet implemented"

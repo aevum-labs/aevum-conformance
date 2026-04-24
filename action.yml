@@ -1,0 +1,52 @@
+name: Aevum Conformance
+description: Run the Aevum protocol conformance suite against an implementation
+author: aevum-labs
+
+inputs:
+  implementation-module:
+    description: Python module path implementing AevumProtocol
+    required: false
+    default: ""
+  layers:
+    description: Comma-separated layers to run (1,2s,2h,3,4,5 or "all")
+    required: false
+    default: "all"
+  report-path:
+    description: Path to write the EARL-compatible JSON report
+    required: false
+    default: "conformance-report.json"
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@v5
+      with:
+        version: "latest"
+
+    - name: Install conformance suite
+      shell: bash
+      run: |
+        cd ${{ github.action_path }}
+        uv sync
+
+    - name: Run conformance suite
+      shell: bash
+      run: |
+        cd ${{ github.action_path }}
+        uv run python runner/run_conformance.py \
+          --implementation "${{ inputs.implementation-module }}" \
+          --layers "${{ inputs.layers }}" \
+          --report "${{ inputs.report-path }}"
+
+    - name: Upload conformance report
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: conformance-report
+        path: ${{ inputs.report-path }}

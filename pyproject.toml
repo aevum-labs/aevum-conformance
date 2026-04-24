@@ -1,0 +1,26 @@
+[project]
+name = "aevum-conformance"
+version = "0.1.0"
+description = "Aevum protocol conformance test suite"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "hypothesis>=6.100",
+    "jsonschema>=4.20",
+    "pydantic>=2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["layer1_wire", "layer2_semantic", "layer3_invariants",
+             "layer4_policy", "layer5_agent"]
+asyncio_mode = "auto"
+addopts = "--tb=short"
+pythonpath = ["."]
+
+[tool.uv]
+dev-dependencies = [
+    "ruff>=0.9",
+    "mypy>=1.10",
+]
