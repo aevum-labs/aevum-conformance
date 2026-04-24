@@ -1,0 +1,13 @@
+{
+  "description": "polling review status for nonexistent audit_id returns error",
+  "function": "review",
+  "requires_consent": false,
+  "input": {
+    "audit_id": "urn:aevum:audit:00000000-0000-7000-8000-000000000999",
+    "action": null
+  },
+  "expected": {
+    "status": "error",
+    "data.error_code": "review_not_found"
+  }
+}

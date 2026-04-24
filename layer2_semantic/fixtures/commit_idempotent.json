@@ -1,0 +1,14 @@
+{
+  "description": "commit with same idempotency_key returns same audit_id",
+  "function": "commit",
+  "requires_consent": false,
+  "idempotency_test": true,
+  "input": {
+    "event_type": "app.idempotent_action",
+    "payload": {"value": 42}
+  },
+  "expected": {
+    "status": "ok",
+    "idempotent": true
+  }
+}

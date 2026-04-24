@@ -1,0 +1,9 @@
+{
+  "description": "replay with valid audit_id returns ok",
+  "function": "replay",
+  "requires_consent": false,
+  "setup": "commit_first",
+  "expected": {
+    "status": "ok"
+  }
+}

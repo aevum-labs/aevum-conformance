@@ -1,0 +1,12 @@
+{
+  "description": "query with valid consent returns ok",
+  "function": "query",
+  "requires_consent": true,
+  "input": {
+    "purpose": "conformance-testing",
+    "subject_ids": ["subject-1"]
+  },
+  "expected": {
+    "status": "ok"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "description": "commit with valid event_type returns ok with audit_id",
+  "function": "commit",
+  "requires_consent": false,
+  "input": {
+    "event_type": "app.user_action",
+    "payload": {"action": "button_click", "component": "submit"}
+  },
+  "expected": {
+    "status": "ok",
+    "has_audit_id": true
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "description": "query without consent returns consent_required error",
+  "function": "query",
+  "requires_consent": false,
+  "input": {
+    "purpose": "conformance-testing",
+    "subject_ids": ["subject-1"]
+  },
+  "expected": {
+    "status": "error",
+    "data.error_code": "consent_required"
+  }
+}

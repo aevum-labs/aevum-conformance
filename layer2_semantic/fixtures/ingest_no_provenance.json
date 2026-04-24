@@ -1,0 +1,15 @@
+{
+  "description": "ingest without provenance returns provenance_required error",
+  "function": "ingest",
+  "requires_consent": false,
+  "input": {
+    "data": {"content": "test datum"},
+    "provenance": {},
+    "purpose": "conformance-testing",
+    "subject_id": "subject-1"
+  },
+  "expected": {
+    "status": "error",
+    "data.error_code": "provenance_required"
+  }
+}

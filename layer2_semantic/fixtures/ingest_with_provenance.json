@@ -1,0 +1,21 @@
+{
+  "description": "ingest with valid provenance and consent returns ok",
+  "function": "ingest",
+  "requires_consent": true,
+  "input": {
+    "data": {"content": "test datum", "type": "text"},
+    "provenance": {
+      "source_id": "test-source",
+      "ingest_audit_id": "urn:aevum:audit:00000000-0000-7000-8000-000000000001",
+      "chain_of_custody": ["test-source"],
+      "classification": 0,
+      "model_id": null
+    },
+    "purpose": "conformance-testing",
+    "subject_id": "subject-1"
+  },
+  "expected": {
+    "status": "ok",
+    "review_required": false
+  }
+}
