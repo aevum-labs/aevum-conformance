@@ -1,0 +1,20 @@
+{
+  "description": "POST /v1/ingest without auth returns 401",
+  "method": "POST",
+  "path": "/v1/ingest",
+  "headers": {},
+  "body": {
+    "data": {"content": "test"},
+    "provenance": {
+      "source_id": "test",
+      "ingest_audit_id": "urn:aevum:audit:00000000-0000-7000-8000-000000000001",
+      "chain_of_custody": ["test"],
+      "classification": 0,
+      "model_id": null
+    },
+    "purpose": "test",
+    "subject_id": "subject-1"
+  },
+  "expected_status": 401,
+  "expected_content_type": "application/problem+json"
+}

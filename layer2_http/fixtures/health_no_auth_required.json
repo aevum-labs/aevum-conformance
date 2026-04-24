@@ -1,0 +1,9 @@
+{
+  "description": "GET /v1/health requires no authentication",
+  "method": "GET",
+  "path": "/v1/health",
+  "headers": {},
+  "body": null,
+  "expected_status": 200,
+  "note": "Health endpoint MUST NOT require authentication per spec Section 10.2"
+}
